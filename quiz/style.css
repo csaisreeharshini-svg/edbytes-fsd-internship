@@ -1,0 +1,66 @@
+/* Quiz: a loud, printed poster. Yellow stock, black ink, huge numbers.
+   Right and wrong are shown with a symbol and text, not only colour. */
+:root{
+  --stock:#ffd23f; --ink:#111; --paper:#fffdf5; --ok:#0b6b3a; --bad:#b3121b;
+  --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
+  --text:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--stock:#141414;--ink:#ffd23f;--paper:#1f1f1f;--ok:#5fd394;--bad:#ff7a7a;color-scheme:dark}
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--stock);color:var(--ink);font:400 1.125rem/1.5 var(--text);
+  padding:clamp(1rem,4vw,3rem)}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.stage{max-width:46rem;margin:0 auto}
+
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;
+  border-bottom:4px solid var(--ink);padding-bottom:.75rem}
+h1{margin:0;font:900 clamp(1.4rem,4vw,1.9rem)/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.progress{display:flex;gap:.4rem;list-style:none;margin:0;padding:0}
+.progress li{width:2.25rem;height:.6rem;border:2px solid var(--ink);font-size:0;overflow:hidden}
+.progress li.current{background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 6px)}
+.progress li.right{background:var(--ink)}
+.progress li.wrong{background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--ink) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+
+.counter{margin:clamp(1.5rem,5vw,3rem) 0 0;font:900 clamp(4.5rem,18vw,9rem)/.85 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+h2{margin:1.5rem 0 1.5rem;font:700 clamp(1.6rem,5vw,2.5rem)/1.1 var(--text);max-width:22ch}
+
+.answers{display:grid;gap:.75rem}
+.choice{display:flex;align-items:center;gap:1rem;width:100%;padding:.9rem 1rem;text-align:left;
+  font:700 1.25rem var(--text);color:var(--ink);background:var(--paper);border:3px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.choice:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.choice:active:not(:disabled){transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.choice:disabled{cursor:default;opacity:.55}
+.key{display:grid;place-items:center;flex:none;width:2rem;height:2rem;border:2px solid currentColor;font:900 1.1rem var(--display)}
+.choice.is-answer{opacity:1;border-color:var(--ok);box-shadow:5px 5px 0 var(--ok)}
+.choice.is-answer::after{content:"\2713  Right answer";margin-left:auto;font-size:.9rem;color:var(--ok)}
+.choice.is-wrong{opacity:1;border-color:var(--bad);box-shadow:5px 5px 0 var(--bad)}
+.choice.is-wrong::after{content:"\2717  Your pick";margin-left:auto;font-size:.9rem;color:var(--bad)}
+
+.feedback{min-height:1.6em;margin:1.25rem 0 .5rem;font-weight:700}
+.feedback.right{color:var(--ok)} .feedback.wrong{color:var(--bad)}
+.feedback.nudge{animation:nudge .3s}
+@keyframes nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}
+#next,#restart{font:900 1.3rem var(--display);text-transform:uppercase;letter-spacing:.06em;
+  padding:.8rem 1.6rem;background:var(--ink);color:var(--stock);border:3px solid var(--ink);cursor:pointer}
+#next:hover,#restart:hover{background:transparent;color:var(--ink)}
+.hint{margin:0;font-size:.85rem;opacity:.75}
+@media (hover:none){.hint{display:none}}
+
+.result{padding-top:clamp(1.5rem,5vw,3rem)}
+.score{margin:0 0 1.5rem;font-size:1.3rem;font-weight:700;outline:none}
+.big{display:block;font:900 clamp(7rem,30vw,14rem)/.8 var(--display);margin-bottom:.5rem}
+.review{margin:0 0 2rem;padding:0;list-style:none;border-top:3px solid var(--ink)}
+.review li{padding:.75rem 0 .75rem 2rem;border-bottom:1px solid var(--ink);position:relative}
+.review li::before{position:absolute;left:0;font-weight:700}
+.review li.right::before{content:"\2713";color:var(--ok)}
+.review li.wrong::before{content:"\2717";color:var(--bad)}
+.foot{max-width:46rem;margin:2rem auto 0;font-size:.85rem}
+.foot a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
