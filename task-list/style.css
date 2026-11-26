@@ -1,0 +1,60 @@
+/* Task list: a sheet of ruled notebook paper.
+   Every row sits on the same 2.5rem line, so the ruling and the text always line up. */
+:root{
+  --desk:#e8e4d8; --paper:#fbf8ef; --ink:#22262e; --muted:#555a63; --rule:#b9cbe2; --margin:#d9534f;
+  --line:2.5rem; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--desk:#111316;--paper:#1b1e23;--ink:#e6e3da;--muted:#9097a1;--rule:#2d3a4b;--margin:#c2504c;color-scheme:dark}
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:400 1rem/var(--line) var(--sans);
+  padding:clamp(1rem,5vw,3.5rem) clamp(.75rem,4vw,2rem)}
+:focus-visible{outline:2px solid var(--margin);outline-offset:2px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.sheet{max-width:40rem;margin:0 auto;background:var(--paper);
+  /* the ruled lines and the red margin line are drawn with gradients */
+  background-image:
+    linear-gradient(90deg,transparent 3.25rem,var(--margin) 3.25rem,var(--margin) calc(3.25rem + 1px),transparent calc(3.25rem + 1px)),
+    repeating-linear-gradient(to bottom,transparent 0 calc(var(--line) - 1px),var(--rule) calc(var(--line) - 1px) var(--line));
+  background-position:0 0,0 calc(var(--line) * 3);background-repeat:no-repeat,repeat;
+  padding:var(--line) clamp(1rem,4vw,2rem) var(--line) 4.25rem;
+  box-shadow:0 1px 0 rgba(0,0,0,.06),0 12px 30px -18px rgba(0,0,0,.35);border-radius:2px;min-height:30rem}
+
+.sheet-head{height:calc(var(--line) * 2);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 1rem}
+h1{margin:0;font:600 1.6rem/var(--line) var(--sans);letter-spacing:-.01em}
+.meta{margin:0;font:400 .8rem/var(--line) var(--mono);color:var(--muted);display:flex;gap:1rem}
+
+.entry{display:flex;gap:.5rem;height:var(--line);align-items:center}
+.entry input{flex:1;min-width:0;height:calc(var(--line) - .4rem);border:0;border-bottom:2px solid var(--ink);background:transparent;
+  color:var(--ink);font:400 1rem var(--mono);padding:0 .25rem}
+.entry input::placeholder{color:var(--muted)}
+.entry input:focus-visible{outline:none;border-bottom-color:var(--margin)}
+button{font:500 .85rem var(--mono);cursor:pointer}
+.entry button{height:calc(var(--line) - .5rem);padding:0 1rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:2px}
+.entry button:hover{background:transparent;color:var(--ink)}
+
+.lines{list-style:none;margin:0;padding:0;font-family:var(--mono)}
+.lines li{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--line)}
+.lines .task{overflow-wrap:anywhere;line-height:1.4;padding-block:.55rem}
+.lines .task::before{content:"\25CB\00a0\00a0";color:var(--muted)}
+.lines .empty{color:var(--muted);font-style:italic}
+.delete{flex:none;border:0;background:none;color:var(--muted);padding:.2rem .4rem;text-decoration:underline;text-underline-offset:3px}
+.delete:hover,.delete:focus-visible{color:var(--margin)}
+@media (hover:hover){.lines li .delete{opacity:.6;transition:opacity .15s}.lines li:hover .delete,.delete:focus-visible{opacity:1}}
+
+.status{margin:0;min-height:var(--line);font:400 .85rem/var(--line) var(--mono);color:var(--muted)}
+.link{border:0;background:none;color:var(--margin);text-decoration:underline;text-underline-offset:3px;padding:0;font:inherit}
+.foot{max-width:40rem;margin:1rem auto 0;font:400 .8rem/1.6 var(--sans);color:var(--muted)}
+.foot a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* three punched holes in the left margin */
+.sheet{position:relative}
+.sheet::before{content:"";position:absolute;left:1.1rem;top:4.5rem;bottom:4.5rem;width:1rem;
+  background:radial-gradient(circle,var(--desk) 0 .42rem,transparent .45rem) center top/1rem 1rem no-repeat,
+             radial-gradient(circle,var(--desk) 0 .42rem,transparent .45rem) center center/1rem 1rem no-repeat,
+             radial-gradient(circle,var(--desk) 0 .42rem,transparent .45rem) center bottom/1rem 1rem no-repeat;
+  box-shadow:none;pointer-events:none}

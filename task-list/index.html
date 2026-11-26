@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Task list | Sai Sree Harshini</title>
+  <meta name="description" content="A small task list that saves your tasks in the browser.">
+  <meta name="theme-color" content="#fbf8ef">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23fbf8ef'/%3E%3Cpath d='M4 11h24M4 17h24M4 23h24' stroke='%2399b4d6' stroke-width='1.5'/%3E%3Cpath d='M9 4v26' stroke='%23d9534f' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="sheet">
+    <header class="sheet-head">
+      <h1>My task list</h1>
+      <p class="meta"><span id="today"></span><span id="count" aria-live="polite"></span></p>
+    </header>
+
+    <form id="form" class="entry" autocomplete="off">
+      <label for="text" class="visually-hidden">New task</label>
+      <input id="text" maxlength="200" placeholder="Write a task and press Enter" aria-describedby="message">
+      <button type="submit">Add</button>
+    </form>
+
+    <ul id="list" class="lines" aria-label="Tasks"></ul>
+    <p id="message" class="status" role="status"></p>
+  </main>
+  <p class="foot">Saved in this browser only. <a href="../portfolio/">Back to portfolio</a></p>
+</body>
+</html>
