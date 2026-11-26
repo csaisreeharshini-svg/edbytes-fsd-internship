@@ -1,5 +1,9 @@
 # Milestone 3: Small task list
 
+**Live:** [https://csaisreeharshini-svg.github.io/edbytes-fsd-internship/task-list/](https://csaisreeharshini-svg.github.io/edbytes-fsd-internship/task-list/)
+
+![Task list](screenshots/desktop.png)
+
 ## What I changed
 - **Add:** the form trims the text. Blank text is rejected with a message. Other text is pushed to the list, then `save()` and `render()` run and the input is cleared.
 - **Delete:** every task has its own Delete button. It removes that task with `splice(index, 1)`, then calls `save()` and `render()`.

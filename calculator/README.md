@@ -1,5 +1,9 @@
 # Milestone 5: Four-operation calculator
 
+**Live:** [https://csaisreeharshini-svg.github.io/edbytes-fsd-internship/calculator/](https://csaisreeharshini-svg.github.io/edbytes-fsd-internship/calculator/)
+
+![Calculator](screenshots/desktop.png)
+
 ## What I changed
 - Four explicit functions: `add`, `subtract`, `multiply` and `divide`.
 - Reads both inputs. A blank box gives "Enter a number in A." (or B) and moves focus to that box. Non-numeric values give "Numbers only, please." The values are converted with `Number()` and checked with `Number.isFinite()`.

@@ -1,6 +1,10 @@
 # Milestone 2: Responsive portfolio page
 
-Live page: open `index.html`, or the GitHub Pages link in the repository description.
+**Live:** [https://csaisreeharshini-svg.github.io/edbytes-fsd-internship/portfolio/](https://csaisreeharshini-svg.github.io/edbytes-fsd-internship/portfolio/)
+
+![Desktop](screenshots/desktop.png)
+
+![Phone](screenshots/mobile.png)
 
 ## What I changed
 - Turned the starter into an editorial-style page. It has a large serif name, an About section and a numbered project index. Each project card (`article.card`) has a title, a short description and a link to the live project.

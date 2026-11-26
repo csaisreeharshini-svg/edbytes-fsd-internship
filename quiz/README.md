@@ -1,5 +1,9 @@
 # Milestone 4: Three-question quiz
 
+**Live:** [https://csaisreeharshini-svg.github.io/edbytes-fsd-internship/quiz/](https://csaisreeharshini-svg.github.io/edbytes-fsd-internship/quiz/)
+
+![Quiz](screenshots/desktop.png)
+
 ## What I changed
 - `render()` reads the supplied `questions` array and shows one question with a big "01 / 03" counter and one button per choice.
 - An answer is accepted once only (the `answered` flag, and the buttons are then disabled), so no question can be counted twice.
