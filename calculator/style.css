@@ -1,0 +1,66 @@
+/* Calculator: a small desk machine. Warm plastic body, green LCD, chunky keys,
+   and a paper tape on the side that prints every result. */
+:root{
+  --desk:#e9e5dc; --body:#d8d2c4; --body-edge:#b9b2a2; --lcd:#a9b48c; --lcd-ink:#20261a; --key:#3a3a38; --key-ink:#f2efe8;
+  --accent:#e0662c; --tape:#fffdf7; --tape-ink:#2b2a27; --muted:#4f4b43; --model:#9a3d14; --clear:#b9501f; --clear-edge:#7d3514;
+  --pixel:"VT323",ui-monospace,Menlo,monospace; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--desk:#121211;--body:#2c2b28;--body-edge:#1d1c1a;--lcd:#8e9a6e;--key:#46453f;--key-ink:#f2efe8;
+    --tape:#1f1e1b;--tape-ink:#e7e2d6;--muted:#b3ada1;--model:#ff9a66;color-scheme:dark}
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--desk);color:var(--tape-ink);font:500 1rem/1.5 var(--sans);
+  padding:clamp(1rem,5vw,4rem) clamp(.75rem,4vw,2rem)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.desk{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:2rem;max-width:52rem;margin:0 auto}
+
+.device{flex:0 1 21rem;background:var(--body);border-radius:22px;padding:1.25rem 1.25rem 1.5rem;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 0 var(--body-edge),0 22px 40px -24px rgba(0,0,0,.55)}
+.brand{display:flex;justify-content:space-between;align-items:baseline;padding:0 .25rem .75rem}
+h1{margin:0;font:700 .8rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.model{font:700 .7rem var(--sans);letter-spacing:.1em;color:var(--model)}
+
+.lcd{background:var(--lcd);color:var(--lcd-ink);border-radius:8px;padding:.6rem .9rem .7rem;
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.28);border:3px solid #5b5f4f}
+.row{display:flex;align-items:center;gap:.5rem;border-bottom:1px dashed rgba(32,38,26,.35)}
+.tag{font:400 1.3rem var(--pixel);opacity:.7;width:1.2rem}
+.row input{flex:1;min-width:0;border:0;background:transparent;color:inherit;text-align:right;
+  font:400 2rem/1.3 var(--pixel);padding:0;-moz-appearance:textfield;appearance:textfield}
+.row input::-webkit-outer-spin-button,.row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.row input::placeholder{color:rgba(32,38,26,.35)}
+.row input:focus-visible{outline:none;background:rgba(32,38,26,.08)}
+.readout{margin:.4rem 0 0;min-height:2.4rem;text-align:right;font:400 1.7rem/1.4 var(--pixel);overflow-wrap:anywhere}
+.readout.error{animation:blink .9s steps(2,start) 2}
+@keyframes blink{to{visibility:hidden}}
+
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1.1rem}
+.keys button,.util button{cursor:pointer;border:0;border-radius:10px;font-family:var(--sans);
+  transition:transform .06s,box-shadow .06s}
+.keys button{aspect-ratio:1;font-size:1.9rem;font-weight:500;color:var(--key-ink);background:var(--key);
+  box-shadow:0 5px 0 #1e1e1c,0 7px 10px -4px rgba(0,0,0,.5)}
+.keys button:active,.util button:active{transform:translateY(4px);box-shadow:0 1px 0 #1e1e1c}
+.util{display:flex;align-items:center;gap:.75rem;margin-top:1rem}
+.util button{flex:none;padding:.55rem 1rem;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;background:var(--clear);box-shadow:0 4px 0 var(--clear-edge)}
+.hint{margin:0;font-size:.75rem;line-height:1.35;color:var(--muted)}
+@media (hover:none){.hint{display:none}}
+
+.tape{flex:0 1 14rem;align-self:stretch;min-height:12rem;background:var(--tape);padding:1rem 1.1rem 1.5rem;
+  font:400 1.25rem/1.5 var(--pixel);box-shadow:0 10px 24px -16px rgba(0,0,0,.4);
+  /* torn paper edge at the bottom */
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x}
+.tape h2{margin:0 0 .5rem;font:700 .7rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tape ol{margin:0;padding:0;list-style:none}
+.tape li{border-bottom:1px dotted var(--muted);overflow-wrap:anywhere}
+.tape li:first-child{animation:print .25s ease-out}
+@keyframes print{from{transform:translateY(-.6rem);opacity:0}}
+.empty{margin:0;color:var(--muted)}
+.foot{max-width:52rem;margin:2rem auto 0;text-align:center;font-size:.85rem;color:var(--tape-ink)}
+.foot a{color:inherit}
+@media (max-width:560px){.tape{flex-basis:21rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

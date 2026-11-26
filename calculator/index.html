@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calculator | Sai Sree Harshini</title>
+  <meta name="description" content="A four-operation calculator with input checks and a paper tape.">
+  <meta name="theme-color" content="#c9c3b5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d8d2c4'/%3E%3Crect x='5' y='5' width='22' height='9' rx='1' fill='%23a9b48c'/%3E%3Crect x='5' y='18' width='9' height='9' rx='2' fill='%23e0662c'/%3E%3Crect x='18' y='18' width='9' height='9' rx='2' fill='%233a3a38'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Manrope:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="desk">
+    <section class="device" aria-labelledby="title">
+      <header class="brand">
+        <h1 id="title">Four operations</h1>
+        <span class="model" aria-hidden="true">No. 05</span>
+      </header>
+
+      <div class="lcd">
+        <label class="row"><span class="tag">A</span><span class="visually-hidden">First number</span>
+          <input id="a" type="number" step="any" inputmode="decimal" placeholder="0"></label>
+        <label class="row"><span class="tag">B</span><span class="visually-hidden">Second number</span>
+          <input id="b" type="number" step="any" inputmode="decimal" placeholder="0"></label>
+        <p id="result" class="readout" role="status" aria-live="polite">Ready</p>
+      </div>
+
+      <div id="operations" class="keys">
+        <button data-op="+" aria-label="Add" title="Add (+)">+</button>
+        <button data-op="-" aria-label="Subtract" title="Subtract (-)">&minus;</button>
+        <button data-op="*" aria-label="Multiply" title="Multiply (*)">&times;</button>
+        <button data-op="/" aria-label="Divide" title="Divide (/)">&divide;</button>
+      </div>
+      <div class="util">
+        <button id="clear" type="button" title="Clear (Esc)">Clear</button>
+        <p class="hint">Type a number, then press + &minus; * / on the keyboard.</p>
+      </div>
+    </section>
+
+    <section class="tape" aria-labelledby="tape-title">
+      <h2 id="tape-title">Tape</h2>
+      <ol id="history" reversed></ol>
+      <p id="empty" class="empty">Results will print here.</p>
+    </section>
+  </main>
+  <p class="foot"><a href="../portfolio/">Back to portfolio</a></p>
+</body>
+</html>
